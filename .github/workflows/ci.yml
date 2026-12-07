@@ -1,0 +1,25 @@
+name: Build and CPU checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cuda-build:
+    runs-on: ubuntu-22.04
+    container: nvidia/cuda:12.9.1-devel-ubuntu22.04@sha256:bd4e2680a261c212f1e2fea241606f71497dc67a417f73175d794ec8212b5ba8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install host tools
+        run: apt-get update && apt-get install -y --no-install-recommends make g++ python3
+      - name: Compile CUDA and host code
+        run: make -j2
+      - name: Run CPU reference and verification checks
+        run: make test-cpu
+      - name: Check CLI without a GPU
+        run: ./build/matmul --help
+      - name: Check Python scripts
+        run: python3 -m py_compile scripts/*.py
