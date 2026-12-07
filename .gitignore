@@ -1,0 +1,5 @@
+/build/
+/results/runs/
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+coursework/matmul.cu -text
+*.pdf binary
+*.png binary
